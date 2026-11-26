@@ -4,31 +4,36 @@ body{
     margin: 0;
     padding: 0 20px;
     min-height: 100vh;
-    background-color: black;
-    background-image: linear-gradient(90deg, #00244c 0%, #000000 53%, #002e5c 100%);
-    background-attachment: fixed;
+    background-color: #05080d;
+    background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(0, 170, 255, 0.18), transparent);
+    background-repeat: no-repeat;
     color: white;
+}
+main{
+    max-width: 1100px;
+    margin: 0 auto;
 }
 #theme-toggle{
     position: absolute;
     top: 16px;
     right: 16px;
-    height: 40px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
     width: 40px;
+    padding: 2px;
     border: 2px rgb(3, 133, 255) solid;
     border-radius: 50%;
-    font-size: 1rem;
-    padding: 2px;
-
-       background-image: linear-gradient(90deg, #e0f2ff 0%, #ffffff 53%, #cfe8ff 100%);
-    color: hsl(188, 95%, 51%);
+    background-image: linear-gradient(90deg, #e0f2ff 0%, #ffffff 53%, #cfe8ff 100%);
+    cursor: pointer;
 }
 #theme-icon{
     width: 30px;
     height: 30px;
     object-fit: contain;
 }
-  
+
 header{
     display: flex;
     flex-direction: column;
@@ -43,9 +48,7 @@ header{
     border: 3px hsl(201, 100%, 50%) solid;
     border-radius: 50%;
     padding: 4px;
-    box-shadow: 0 0 30px  hsl(191, 100%, 54%);
-    
-
+    box-shadow: 0 0 30px hsl(191, 100%, 54%);
 }
 #me{
     width: 100%;
@@ -66,69 +69,83 @@ nav{
     margin-top: 24px;
 }
 nav a{
-
     border: 1px lightblue solid;
     border-radius: 20%;
     font-size: 1.2rem;
     padding: 2px;
     min-width: 70px;
     background: linear-gradient(90deg, #032d5c 35%, #1b85ee 76%);
-    text-decoration: none;
     color: hsl(188, 95%, 51%);
 }
 nav a:hover{
     background: linear-gradient(90deg, hsl(212, 94%, 9%) 35%, hsl(210, 86%, 42%) 76%);
 }
 a{
+    color: hsl(188, 95%, 51%);
     text-decoration: none;
-    
 }
 a:visited{
     color: lightblue;
 }
-
 h2{
     color: hsl(188, 95%, 51%);
     margin-left: 10px;
 }
+
+/* Skills */
 .skills{
     display: grid;
-    grid-template-columns: repeat(4,60px);
-    column-gap: 100px;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 24px;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+.skills li{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
 }
 .skills img{
     width: 50px;
     height: 50px;
 }
+.skills span{
+    flex-basis: 100%;
+}
+.invert{
+    filter: invert(1);
+}
+
+/* Projects */
 .projects-grid{
     display: grid;
-    grid-template-columns: repeat(3 , 350px);
-    column-gap: 20px;
-    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
 }
 .project-card{
     display: flex;
     flex-direction: column;
     align-items: center;
-    border: 2px  hsl(188, 95%, 51%) solid;
-    border-radius: 12%;
-    padding-bottom: 10px;
-    
+    padding: 10px;
+    border: 2px hsl(188, 95%, 51%) solid;
+    border-radius: 14px;
+    transition: transform 0.3s;
 }
 .project-card:hover{
-    transform: scale(1.1);
-    transition: 1s;
+    transform: scale(1.04);
 }
 figure{
-    width: 300px;
+    width: 100%;
     height: 200px;
+    margin: 0;
 }
 .projectImg{
     width: 100%;
     height: 100%;
-    margin-top: 5px;
-    object-fit:contain;
-    
+    object-fit: contain;
 }
 h3{
     margin-top: 5px;
@@ -137,18 +154,26 @@ h3{
 .project-card p{
     margin-block: 3px;
 }
-.links a{
-    margin-bottom: 10px;
-    border:2px solid cyan;
-    padding: 3px;
+.links{
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
 }
-.links :first-child{
+.links a{
+    border: 2px solid cyan;
+    border-radius: 8px;
+    padding: 3px 12px;
+}
+.links a:first-child{
     background-color: hsl(180, 100%, 40%);
     color: white;
 }
 
+/* Light theme */
 body.light{
-    background-image: linear-gradient(90deg, #e0f2ff 0%, #ffffff 53%, #cfe8ff 100%);
+    background-color: #f4f8fb;
+    background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(0, 150, 220, 0.16), transparent);
     color: #14212b;
 }
 body.light p{
@@ -172,4 +197,15 @@ body.light nav a:hover{
 body.light .project-card{
     background: #ffffff;
     border-color: hsl(197, 100%, 28%);
+}
+body.light .invert{
+    filter: none;
+}
+@media (max-width: 600px){
+    .skills{
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    }
+    nav a{
+        font-size: 1rem;
+    }
 }
